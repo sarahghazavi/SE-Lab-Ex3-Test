@@ -12,4 +12,11 @@ class PasswordValidatorTest {
 
         assertFalse(result);
     }
+
+    @Test
+    void nullPasswordShouldBeInvalid() {
+        boolean result = PasswordValidator.isValid(null);
+
+        assertFalse(result);
+    }
 }
