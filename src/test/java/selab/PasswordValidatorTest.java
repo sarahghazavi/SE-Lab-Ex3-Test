@@ -19,4 +19,16 @@ class PasswordValidatorTest {
 
         assertFalse(result);
     }
+
+    @Test
+    void passwordWithoutDigitShouldBeInvalid() {
+        // Arrange
+        String password = "Abcdefgh";
+
+        // Act
+        boolean result = PasswordValidator.isValid(password);
+
+        // Assert
+        assertFalse(result);
+    }
 }
