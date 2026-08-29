@@ -7,6 +7,16 @@ public class PasswordValidator {
             return false;
         }
 
-        return password.length() >= 8;
+        if (password.length() < 8) {
+            return false;
+        }
+
+        for (char c : password.toCharArray()) {
+            if (Character.isDigit(c)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
