@@ -3,6 +3,7 @@ package selab;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PasswordValidatorTest {
 
@@ -34,5 +35,13 @@ class PasswordValidatorTest {
         boolean result = PasswordValidator.isValid(password);
 
         assertFalse(result);
+    }
+
+    @Test
+    void validPasswordShouldBeAccepted() {
+        String password = "Abcdef12";
+        boolean result = PasswordValidator.isValid(password);
+
+        assertTrue(result);
     }
 }
