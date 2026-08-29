@@ -11,12 +11,19 @@ public class PasswordValidator {
             return false;
         }
 
+        boolean hasDigit = false;
+        boolean hasUppercase = false;
+
         for (char c : password.toCharArray()) {
             if (Character.isDigit(c)) {
-                return true;
+                hasDigit = true;
+            }
+
+            if (Character.isUpperCase(c)) {
+                hasUppercase = true;
             }
         }
 
-        return false;
+        return hasDigit && hasUppercase;
     }
 }
