@@ -22,13 +22,17 @@ class PasswordValidatorTest {
 
     @Test
     void passwordWithoutDigitShouldBeInvalid() {
-        // Arrange
         String password = "Abcdefgh";
-
-        // Act
         boolean result = PasswordValidator.isValid(password);
 
-        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    void passwordWithoutUppercaseShouldBeInvalid() {
+        String password = "abcdef12";
+        boolean result = PasswordValidator.isValid(password);
+
         assertFalse(result);
     }
 }
